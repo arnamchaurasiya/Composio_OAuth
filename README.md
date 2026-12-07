@@ -1,6 +1,6 @@
 # OAuth Readiness Hub
 
-A focused tool that helps AI agent builders understand how hard it is to set up and get a provider OAuth app approved—before they start building.
+A focused tool that helps AI agent builders understand how hard it is to set up and get a provider OAuth app approved before they start building.
 
 Developers can browse pre-verified app guides or submit any unfamiliar app name or URL. A live AI agent investigates the app's documentation and OAuth discovery endpoints in real time and generates a shareable, step-by-step guide.
 
