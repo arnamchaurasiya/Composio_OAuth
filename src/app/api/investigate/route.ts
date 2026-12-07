@@ -7,6 +7,8 @@ import { guides, investigationRuns } from "@/db/schema";
 import { runInvestigationAgent } from "@/lib/agent";
 import { upsertGuide } from "@/lib/guides";
 
+export const maxDuration = 60;
+
 const requestSchema = z.object({
   query: z.string().trim().min(1, "Query is required").max(200),
   forceRefresh: z.boolean().optional().default(false),

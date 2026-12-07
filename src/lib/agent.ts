@@ -366,9 +366,10 @@ async function callGemini(
   contents: Array<{ role: string; parts: GeminiPart[] }>,
   requireJson = false
 ): Promise<GeminiResponse> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
-    apiKey
-  )}`;
+  const models = [
+    GEMINI_MODEL,
+    process.env.GEMINI_FALLBACK_MODEL || "gemini-3-flash-preview",
+  ].filter((m, idx, arr) => Boolean(m) && arr.indexOf(m) === idx);
 
   const body: Record<string, unknown> = {
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
@@ -380,18 +381,41 @@ async function callGemini(
     },
   };
 
-  const res = await fetch(url, {
-    method: "POST",
-    signal: AbortSignal.timeout(25000),
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  let lastError = "Gemini API request failed";
 
-  const data = (await res.json()) as GeminiResponse;
-  if (!res.ok) {
-    throw new Error(data.error?.message || `Gemini API HTTP ${res.status}`);
+  for (const model of models) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+      apiKey
+    )}`;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const res = await fetch(url, {
+        method: "POST",
+        signal: AbortSignal.timeout(25000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      const data = (await res.json()) as GeminiResponse;
+      if (res.ok) {
+        return data;
+      }
+
+      lastError = data.error?.message || `Gemini API HTTP ${res.status}`;
+      const isTransient =
+        res.status === 429 || res.status === 500 || res.status === 503;
+
+      if (!isTransient) {
+        break;
+      }
+
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+      }
+    }
   }
-  return data;
+
+  throw new Error(lastError);
 }
 
 function extractJsonObject(raw: string): unknown {
