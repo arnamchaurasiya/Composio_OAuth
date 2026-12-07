@@ -1,5 +1,9 @@
 # OAuth Readiness Hub
 
+**Live App:** [composio-o-auth-gamma.vercel.app](https://composio-o-auth-gamma.vercel.app) | **2-Min Walkthrough:** [Watch on YouTube](https://youtu.be/TkQvhgxzMDA)
+
+[![Watch the 2-Min Demo](https://img.youtube.com/vi/TkQvhgxzMDA/hqdefault.jpg)](https://youtu.be/TkQvhgxzMDA)
+
 A focused tool that helps AI agent builders understand how hard it is to set up and get a provider OAuth app approved before they start building.
 
 Developers can browse pre-verified app guides or submit any unfamiliar app name or URL. A live AI agent investigates the app's documentation and OAuth discovery endpoints in real time and generates a shareable, step-by-step guide.

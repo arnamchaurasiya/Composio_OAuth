@@ -37,3 +37,6 @@ data/*.db-wal
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large local demo video
+submission/*.mp4
