@@ -68,10 +68,3 @@ Open [http://localhost:3000](http://localhost:3000).
 Set `DATABASE_URL` (`libsql://...`), `DATABASE_AUTH_TOKEN`, and `GEMINI_API_KEY` in your hosting environment, then run `npm run db:push` and `npm run db:seed` against your Turso database.
 
 ---
-
-## Limitations
-
-- **Login-Gated Portals:** The agent cannot sign into provider developer dashboards (2FA/accounts), so console-only settings are flagged `unverified` for a human to confirm.
-- **Search Fallback:** Without `TAVILY_API_KEY`, the DuckDuckGo HTML fallback can be rate-limited or blocked by JS-rendered doc sites.
-- **Demo Scope:** Seeded with 5 varied apps rather than all 100; the live agent generates missing apps on demand.
-- **Rate Limiting:** `POST /api/investigate` uses an in-memory `10 req/min/IP` limiter, which resets across serverless cold starts.
